@@ -32,11 +32,18 @@ app.get("/api/blogs", async (req, res) => {
 });
 
 app.post("/api/blogs", (req, res) => {
-  const newBlog = new Blog(req.body);
-  newBlog
-    .save()
-    .then(res.status(201).json(newBlog))
-    .catch((err) => console.log(err));
+  try {
+    const title = req.body?.title?.trim();
+    const description = req.body?.description?.trim();
+    if (!title || !description) {
+      res.status(400).json({ message: "Text is required" });
+    }
+    const newBlog = new Blog(req.body);
+    newBlog.save().then(res.status(201).json(newBlog));
+  } catch (err) {
+    console.log(err);
+    res.status(500);
+  }
 });
 
 app.delete("/api/blogs/:id", async (req, res) => {
