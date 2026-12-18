@@ -1,5 +1,5 @@
 <template>
-  <p>
+  <p class="text-xl mt-18 text-center container mx-auto">
     Lorem ipsum dolor sit amet, consectetur adipisicing elit. Nihil corporis,
     fugit animi placeat, laudantium quo tenetur alias molestiae, nisi voluptatum
     odio! Assumenda repellat reiciendis excepturi, magni in illo qui! Cupiditate
